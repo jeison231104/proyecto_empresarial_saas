@@ -1,0 +1,395 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Dashboard | {{ empresa.nombre }}
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+PAGE HEADER
+===================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title">
+
+        <div class="page-icon">
+
+            <i class="fa-solid fa-folder-open"></i>
+
+        </div>
+
+        <div>
+
+            <h1>
+                Mi Drive
+            </h1>
+
+            <p class="page-subtitle">
+
+                Administra archivos y carpetas de
+                {{ empresa.nombre }}
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+SUBIR ARCHIVO
+===================================================== -->
+
+{% if perfil.rol != "consulta" %}
+
+<section class="box">
+
+    <h3>
+
+        <i class="fa-solid fa-upload"></i>
+
+        Subir archivo
+
+    </h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <input type="text" name="titulo" placeholder="Nombre opcional">
+
+        <input type="file" name="archivo" required accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.ppt,.pptx">
+
+        <button class="btn">
+
+            <i class="fa-solid fa-upload"></i>
+
+            Subir archivo
+
+        </button>
+
+    </form>
+
+</section>
+
+{% endif %}
+
+<!-- =====================================================
+CARPETAS
+===================================================== -->
+
+<section>
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-folder"></i>
+
+        <h2>
+            Carpetas
+        </h2>
+
+    </div>
+
+    <div class="grid">
+
+        {% for carpeta in carpetas %}
+
+        <article class="card searchable-card">
+
+            {% if perfil.rol == "gerente" %}
+
+            <form method="POST" action="{% url 'documentos:eliminar_carpeta' carpeta.id %}"
+                onsubmit="return confirm('¿Eliminar carpeta?')">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn-delete">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </form>
+
+            {% endif %}
+
+            <a href="{% url 'documentos:ver_carpeta' carpeta.id %}">
+
+                <div class="folder-icon">
+
+                    <i class="fa-solid fa-folder"></i>
+
+                </div>
+
+                <h4 class="search-title">
+
+                    {{ carpeta.nombre }}
+
+                </h4>
+
+            </a>
+
+            {% if carpeta.tipo != "general" %}
+
+            <div class="badge">
+
+                <i class="fa-solid fa-lock"></i>
+
+                {{ carpeta.tipo }}
+
+            </div>
+
+            {% endif %}
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-box">
+
+            <p>
+
+                No hay carpetas disponibles
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+DOCUMENTOS
+===================================================== -->
+
+<section>
+
+    <div class="section-title">
+
+        <i class="fa-solid fa-file"></i>
+
+        <h2>
+            Documentos
+        </h2>
+
+    </div>
+
+    <div class="grid">
+
+        {% for doc in documentos %}
+
+        <article class="card searchable-card">
+
+            {% if perfil.rol == "gerente" %}
+
+            <form method="POST" action="{% url 'documentos:eliminar_documento' doc.id %}"
+                onsubmit="return confirm('¿Eliminar documento?')">
+
+                {% csrf_token %}
+
+                <button type="submit" class="btn-delete">
+
+                    <i class="fa-solid fa-trash"></i>
+
+                </button>
+
+            </form>
+
+            {% endif %}
+
+            <div class="doc-icon">
+
+                {% with nombre=doc.archivo.name|lower %}
+
+                {% if ".jpg" in nombre or ".jpeg" in nombre or ".png" in nombre %}
+
+                <i class="fa-solid fa-image"></i>
+
+                {% elif ".pdf" in nombre %}
+
+                <i class="fa-solid fa-file-pdf"></i>
+
+                {% elif ".xls" in nombre or ".xlsx" in nombre %}
+
+                <i class="fa-solid fa-file-excel"></i>
+
+                {% elif ".doc" in nombre or ".docx" in nombre %}
+
+                <i class="fa-solid fa-file-word"></i>
+
+                {% elif ".ppt" in nombre or ".pptx" in nombre %}
+
+                <i class="fa-solid fa-file-powerpoint"></i>
+
+                {% else %}
+
+                <i class="fa-solid fa-file"></i>
+
+                {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+            <h4 class="search-title">
+
+                {{ doc.titulo }}
+
+            </h4>
+
+            <a href="{% url 'documentos:ver_documento_seguro' doc.id %}" target="_blank" class="btn">
+
+                <i class="fa-solid fa-eye"></i>
+
+                Ver documento
+
+            </a>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty-box">
+
+            <p>
+
+                No hay documentos disponibles
+
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- =====================================================
+MODAL
+===================================================== -->
+
+{% if perfil.rol != "consulta" %}
+
+<div id="modal" class="modal-bg">
+
+    <div class="modal">
+
+        <h3>
+
+            📁 Nueva carpeta
+
+        </h3>
+
+        <form method="POST" action="{% url 'documentos:crear_carpeta' %}">
+
+            {% csrf_token %}
+
+            <input type="text" name="nombre" placeholder="Nombre carpeta" required>
+
+            <button class="btn">
+
+                Crear carpeta
+
+            </button>
+
+        </form>
+
+        <br>
+
+        <button onclick="cerrarModal()" class="btn btn-danger">
+
+            Cerrar
+
+        </button>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script>
+
+    // =====================================================
+    // BUSCADOR
+    // =====================================================
+
+    const searchInput =
+        document.getElementById("searchInput");
+
+    if (searchInput) {
+
+        searchInput.addEventListener(
+            "keyup",
+            function () {
+
+                const value =
+                    this.value.toLowerCase();
+
+                document
+                    .querySelectorAll(".searchable-card")
+                    .forEach(card => {
+
+                        const title =
+                            card.querySelector(".search-title")
+                                .textContent
+                                .toLowerCase();
+
+                        if (title.includes(value)) {
+
+                            card.style.display = "block";
+
+                        } else {
+
+                            card.style.display = "none";
+
+                        }
+
+                    });
+
+            }
+        );
+
+    }
+
+    // =====================================================
+    // MODAL
+    // =====================================================
+
+    function abrirModal() {
+
+        document
+            .getElementById("modal")
+            .style.display = "flex";
+
+    }
+
+    function cerrarModal() {
+
+        document
+            .getElementById("modal")
+            .style.display = "none";
+
+    }
+
+</script>
+
+{% endblock %}

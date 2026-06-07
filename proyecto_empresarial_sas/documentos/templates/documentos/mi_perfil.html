@@ -1,0 +1,269 @@
+{% extends "base.html" %}
+
+{% block title %}
+Mi Perfil
+{% endblock %}
+
+{% block content %}
+
+<div class="perfil-container">
+
+    <!-- ===================================== -->
+    <!-- HEADER -->
+    <!-- ===================================== -->
+
+    <div class="perfil-top">
+
+        <div class="perfil-cover"></div>
+
+        <div class="perfil-avatar-section">
+
+            {% if perfil.foto %}
+
+            <img src="{{ perfil.foto.url }}" alt="Foto perfil" class="perfil-avatar">
+
+            {% else %}
+
+            <div class="perfil-avatar-empty">
+                👤
+            </div>
+
+            {% endif %}
+
+            <div class="perfil-user-info">
+
+                <h1>
+                    {{ request.user.first_name }} {{ request.user.last_name }}
+                </h1>
+
+                <p class="perfil-username">
+                    @{{ request.user.username }}
+                </p>
+
+                <span class="perfil-badge">
+                    {{ perfil.get_rol_display }}
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- GRID -->
+    <!-- ===================================== -->
+
+    <div class="perfil-grid">
+
+        <!-- ===================================== -->
+        <!-- INFORMACION -->
+        <!-- ===================================== -->
+
+        <div class="perfil-card">
+
+            <div class="card-header">
+
+                <h2>
+                    📋 Información personal
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Nombre completo
+                    </span>
+
+                    <span class="value">
+                        {{ request.user.first_name }} {{ request.user.last_name }}
+                    </span>
+
+                </div>
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Usuario
+                    </span>
+
+                    <span class="value">
+                        {{ request.user.username }}
+                    </span>
+
+                </div>
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Correo electrónico
+                    </span>
+
+                    <span class="value">
+                        {{ request.user.email }}
+                    </span>
+
+                </div>
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Cargo
+                    </span>
+
+                    <span class="value">
+                        {{ perfil.cargo }}
+                    </span>
+
+                </div>
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Teléfono
+                    </span>
+
+                    <span class="value">
+                        {{ perfil.telefono }}
+                    </span>
+
+                </div>
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Fecha de ingreso
+                    </span>
+
+                    <span class="value">
+                        {{ perfil.fecha_ingreso }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- BIO -->
+        <!-- ===================================== -->
+
+        <div class="perfil-card">
+
+            <div class="card-header">
+
+                <h2>
+                    🧠 Biografía
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                <p class="perfil-bio">
+
+                    {{ perfil.bio|default:"No has agregado una biografía todavía." }}
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- EMPRESA -->
+        <!-- ===================================== -->
+
+        <div class="perfil-card">
+
+            <div class="card-header">
+
+                <h2>
+                    🏢 Empresa
+                </h2>
+
+            </div>
+
+            <div class="card-body">
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Empresa
+                    </span>
+
+                    <span class="value">
+                        {{ empresa.nombre }}
+                    </span>
+
+                </div>
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Correo empresa
+                    </span>
+
+                    <span class="value">
+                        {{ empresa.correo }}
+                    </span>
+
+                </div>
+
+                <div class="perfil-item">
+
+                    <span class="label">
+                        Ciudad
+                    </span>
+
+                    <span class="value">
+                        {{ empresa.ciudad }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ===================================== -->
+        <!-- ACCIONES -->
+        <!-- ===================================== -->
+
+        <div class="perfil-card">
+
+            <div class="card-header">
+
+                <h2>
+                    ⚙️ Acciones
+                </h2>
+
+            </div>
+
+            <div class="card-body perfil-actions">
+
+                <a href="{% url 'documentos:configuracion' %}" class="perfil-btn">
+
+                    ⚙️ Editar perfil
+
+                </a>
+
+                <a href="{% url 'documentos:dashboard' %}" class="perfil-btn secondary">
+
+                    🏠 Volver al dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

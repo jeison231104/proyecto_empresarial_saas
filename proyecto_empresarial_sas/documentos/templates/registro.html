@@ -1,0 +1,579 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Crear Empresa | SaaS PRO
+{% endblock %}
+
+{% block body_class %}
+public-layout
+{% endblock %}
+
+{% block extra_css %}
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #0f172a, #2563eb);
+        min-height: 100vh;
+        padding: 25px;
+    }
+
+    .wrapper {
+        width: 100%;
+        max-width: 1180px;
+
+        height: calc(100vh - 50px);
+
+        margin: auto;
+
+        display: grid;
+        grid-template-columns: 1fr 500px;
+    }
+
+    /* HERO */
+
+    .hero {
+        background:
+            linear-gradient(160deg, #071133, #182b73);
+
+        color: white;
+
+        padding: 55px;
+
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        background: rgba(255, 255, 255, .10);
+
+        border: 1px solid rgba(255, 255, 255, .12);
+
+        padding: 12px 20px;
+
+        border-radius: 999px;
+
+        font-size: 14px;
+        font-weight: bold;
+
+        width: fit-content;
+
+        margin-bottom: 28px;
+    }
+
+    .hero h1 {
+        font-size: 64px;
+        line-height: 1.1;
+        margin-bottom: 25px;
+
+        word-break: break-word;
+    }
+
+    .hero p {
+        font-size: 18px;
+        line-height: 1.8;
+
+        color: rgba(255, 255, 255, .92);
+
+        margin-bottom: 35px;
+    }
+
+    .benefits {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .benefit {
+        background: rgba(255, 255, 255, .10);
+
+        border: 1px solid rgba(255, 255, 255, .08);
+
+        padding: 18px 22px;
+
+        border-radius: 18px;
+
+        font-size: 16px;
+    }
+
+    /* FORM */
+
+    .form-box {
+        background: white;
+
+        padding: 40px;
+
+        overflow-y: auto;
+    }
+
+    .title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+
+        margin-bottom: 12px;
+    }
+
+    .title h2 {
+        font-size: 40px;
+    }
+
+    .subtitle {
+        color: #64748b;
+        font-size: 17px;
+        line-height: 1.6;
+
+        margin-bottom: 28px;
+    }
+
+    .planbox {
+        background: #eef4ff;
+
+        border: 1px solid #bfd3ff;
+
+        border-radius: 20px;
+
+        padding: 24px;
+
+        margin-bottom: 30px;
+    }
+
+    .planbox h3 {
+        color: #1d4ed8;
+        margin-bottom: 10px;
+    }
+
+    .planbox p {
+        color: #334155;
+        line-height: 1.7;
+    }
+
+    label {
+        display: block;
+
+        margin-top: 18px;
+        margin-bottom: 8px;
+
+        font-size: 14px;
+        font-weight: bold;
+
+        color: #0f172a;
+    }
+
+    input,
+    select,
+    textarea {
+        width: 100%;
+
+        padding: 16px;
+
+        border-radius: 16px;
+
+        border: 1px solid #dbe3f0;
+
+        font-size: 15px;
+
+        background: white;
+
+        transition: .2s;
+    }
+
+    textarea {
+        min-height: 120px;
+        resize: vertical;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+        outline: none;
+
+        border-color: #2563eb;
+
+        box-shadow: 0 0 0 4px rgba(37, 99, 235, .12);
+    }
+
+    .colors {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+
+        margin-top: 15px;
+    }
+
+    .color-box {
+        background: #f8fbff;
+
+        border: 1px solid #dbe7ff;
+
+        border-radius: 18px;
+
+        padding: 16px;
+    }
+
+    .color-box input {
+        height: 60px;
+        padding: 4px;
+    }
+
+    .captcha-box {
+        margin-top: 28px;
+
+        padding: 22px;
+
+        border-radius: 18px;
+
+        background: #f8fbff;
+
+        border: 1px solid #dbe7ff;
+    }
+
+    .captcha-box img {
+        max-width: 100%;
+        display: block;
+        margin: auto;
+    }
+
+    button {
+        width: 100%;
+
+        border: none;
+
+        margin-top: 30px;
+
+        padding: 18px;
+
+        border-radius: 18px;
+
+        font-size: 17px;
+        font-weight: bold;
+
+        color: white;
+
+        cursor: pointer;
+
+        background:
+            linear-gradient(135deg, #2563eb, #4f46e5);
+
+        box-shadow:
+            0 15px 30px rgba(37, 99, 235, .28);
+
+        transition: .2s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+    }
+
+    .login-link {
+        display: block;
+
+        text-align: center;
+
+        margin-top: 24px;
+
+        text-decoration: none;
+
+        color: #2563eb;
+
+        font-weight: bold;
+    }
+
+    .error {
+        background: #fee2e2;
+
+        color: #991b1b;
+
+        padding: 15px;
+
+        border-radius: 14px;
+
+        margin-top: 20px;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:950px) {
+
+        body {
+            padding: 15px;
+        }
+
+        .wrapper {
+            grid-template-columns: 1fr;
+        }
+
+        .hero {
+            padding: 40px 30px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+        }
+
+        .form-box {
+            padding: 30px;
+        }
+
+        body.public-layout .main {
+            padding: 0 !important;
+            margin: 0 !important;
+
+            min-height: 100vh !important;
+            height: 100vh !important;
+
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+
+            overflow: hidden !important;
+        }
+
+        body.public-layout .container {
+            width: 100% !important;
+            max-width: none !important;
+
+            padding: 0 !important;
+            margin: 0 !important;
+
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+        }
+
+        body.public-layout .wrapper {
+            height: calc(100vh - 50px);
+        }
+
+        body.public-layout .form-box {
+            height: 100%;
+            overflow-y: auto;
+        }
+
+        body.public-layout .hero {
+            height: 100%;
+        }
+
+    }
+</style>
+
+{% endblock %}
+
+{% block content %}
+
+<div class="wrapper">
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <div class="badge">
+            🚀 Plataforma empresarial SaaS PRO
+        </div>
+
+        <h1>
+            Tu empresa, tus documentos y tu perfil profesional.
+        </h1>
+
+        <p>
+            Administra usuarios, documentos, servicios y perfiles públicos
+            desde una sola plataforma empresarial segura.
+        </p>
+
+        <div class="benefits">
+
+            <div class="benefit">
+                ✅ Drive empresarial privado
+            </div>
+
+            <div class="benefit">
+                ✅ Gestión documental avanzada
+            </div>
+
+            <div class="benefit">
+                ✅ Perfil público profesional
+            </div>
+
+            <div class="benefit">
+                ✅ Portafolio y servicios
+            </div>
+
+            <div class="benefit">
+                ✅ CAPTCHA + Rate Limit + CSRF
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FORM -->
+
+    <div class="form-box">
+
+        <div class="title">
+
+            <span style="font-size:40px;">
+                🏢
+            </span>
+
+            <h2>
+                Crear Empresa
+            </h2>
+
+        </div>
+
+        <p class="subtitle">
+            Crea tu plataforma empresarial profesional en minutos.
+        </p>
+
+        <div class="planbox">
+
+            <h3>
+                🚀 Plan inicial incluido
+            </h3>
+
+            <p>
+                Incluye perfil público, usuarios, almacenamiento
+                inicial y panel empresarial.
+            </p>
+
+        </div>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <label>Usuario</label>
+            <input type="text" name="username" required>
+
+            <label>Contraseña</label>
+            <input type="password" name="password" required>
+
+            <label>Nombre empresa</label>
+            <input type="text" name="nombre_empresa" required>
+
+            <label>Slogan</label>
+            <input type="text" name="slogan">
+
+            <label>Descripción</label>
+            <textarea name="descripcion"></textarea>
+
+            <label>Correo empresarial</label>
+            <input type="email" name="correo" required>
+
+            <label>Teléfono</label>
+            <input type="text" name="telefono">
+
+            <label>WhatsApp</label>
+            <input type="text" name="whatsapp">
+
+            <label>Ciudad</label>
+            <input type="text" name="ciudad">
+
+            <label>Sitio web</label>
+            <input type="url" name="sitio_web">
+
+            <label>Plantilla visual</label>
+
+            <select name="plantilla">
+
+                <option value="corporativo">
+                    Corporativa
+                </option>
+
+                <option value="clinica">
+                    Clínica
+                </option>
+
+                <option value="restaurant">
+                    Restaurante
+                </option>
+
+                <option value="abogados">
+                    Abogados
+                </option>
+
+                <option value="inmobiliaria">
+                    Inmobiliaria
+                </option>
+
+            </select>
+
+            <div class="colors">
+
+                <div class="color-box">
+
+                    <label>
+                        Color principal
+                    </label>
+
+                    <input type="color" name="color_primario" value="#071133">
+
+                </div>
+
+                <div class="color-box">
+
+                    <label>
+                        Color secundario
+                    </label>
+
+                    <input type="color" name="color_secundario" value="#2563eb">
+
+                </div>
+
+            </div>
+
+            <!-- CAPTCHA -->
+
+            <div class="captcha-box">
+
+                <label>
+                    Verificación de seguridad
+                </label>
+
+                {{ form.captcha }}
+
+                {% if form.captcha.errors %}
+                <div class="error">
+                    {{ form.captcha.errors }}
+                </div>
+                {% endif %}
+
+            </div>
+
+            {% if error %}
+            <div class="error">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <button type="submit">
+                🚀 Crear mi empresa
+            </button>
+
+        </form>
+
+        <a href="{% url 'documentos:login' %}" class="login-link">
+
+            🔐 Ya tengo cuenta
+
+        </a>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,757 @@
+/*=================================================
+RESET
+=================================================*/
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --primary: #2563eb;
+    --primary2: #1d4ed8;
+
+    --dark: #0f172a;
+    --dark2: #020617;
+
+    --white: #ffffff;
+
+    --text: #1e293b;
+    --muted: #64748b;
+
+    --border: #dbe3f0;
+
+    --radius: 28px;
+
+    --shadow:
+        0 25px 60px rgba(0, 0, 0, .30);
+
+}
+
+/*=================================================
+BODY
+=================================================*/
+body {
+
+    font-family: Arial, sans-serif;
+
+    background:
+        linear-gradient(135deg,
+            #0f172a,
+            #2563eb);
+
+    margin: 0;
+
+    height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+}
+
+/*=================================================
+WRAPPER
+=================================================*/
+.wrapper {
+
+    width: 100%;
+
+    max-width: 1180px;
+
+    height: calc(100vh - 40px);
+
+    margin: auto;
+
+    display: grid;
+
+    grid-template-columns: 1fr 500px;
+
+    border-radius: 28px;
+
+    overflow: hidden;
+
+    background: white;
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, .30);
+
+}
+
+/*=================================================
+PANEL IZQUIERDO
+=================================================*/
+.hero {
+
+    background:
+        linear-gradient(160deg, #071133, #182b73);
+
+    color: white;
+
+    padding: 55px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    height: 100%;
+
+    overflow: hidden;
+
+}
+
+/*=================================================
+BENEFICIOS
+=================================================*/
+.benefits {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+}
+
+.benefit {
+
+    background:
+        rgba(255, 255, 255, .10);
+
+    border:
+        1px solid rgba(255, 255, 255, .08);
+
+    padding: 18px 22px;
+
+    border-radius: 18px;
+
+    font-size: 17px;
+
+}
+
+/*=================================================
+FORMULARIO
+=================================================*/
+.form-box {
+
+    background: white;
+
+    padding: 40px;
+
+    height: 100%;
+
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    min-height: 0;
+
+}
+
+/*=================================================
+SCROLL FORMULARIO
+=================================================*/
+.form-box::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+.form-box::-webkit-scrollbar-thumb {
+
+    background: #8ca6ff;
+
+    border-radius: 20px;
+
+}
+
+.form-box::-webkit-scrollbar-track {
+
+    background: #edf2ff;
+
+}
+
+/*=================================================
+RESPONSIVE
+=================================================*/
+@media (max-width: 950px) {
+
+    body {
+
+        overflow: auto;
+
+        padding: 15px;
+
+    }
+
+    .wrapper {
+
+        grid-template-columns: 1fr;
+
+        height: auto;
+
+    }
+
+    .hero {
+
+        padding: 40px 30px;
+
+    }
+
+    .form-box {
+
+        height: auto;
+
+        overflow: visible;
+
+        padding: 30px;
+
+    }
+
+}
+
+/*=================================================
+TITLE
+=================================================*/
+.title {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-bottom: 12px;
+
+}
+
+.title h2 {
+
+    font-size: 42px;
+
+    white-space: nowrap;
+
+}
+
+.subtitle {
+
+    color: var(--muted);
+
+    font-size: 18px;
+
+    margin-bottom: 28px;
+
+    line-height: 1.6;
+
+}
+
+
+
+/*=================================================
+PLAN BOX
+=================================================*/
+.planbox {
+
+    background: #eef4ff;
+
+    border: 1px solid #bfd3ff;
+
+    border-radius: 20px;
+
+    padding: 24px;
+
+    margin-bottom: 30px;
+
+}
+
+.planbox h3 {
+
+    color: #1d4ed8;
+
+    margin-bottom: 12px;
+
+    font-size: 18px;
+
+}
+
+.planbox p {
+
+    color: #334155;
+
+    line-height: 1.7;
+
+}
+
+
+
+/*=================================================
+FORM
+=================================================*/
+form {
+    width: 100%;
+}
+
+label {
+
+    display: block;
+
+    margin-bottom: 8px;
+
+    margin-top: 18px;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    color: #0f172a;
+
+}
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 16px;
+
+    border-radius: 16px;
+
+    border: 1px solid var(--border);
+
+    font-size: 15px;
+
+    transition: .2s;
+
+    background: #fff;
+
+}
+
+textarea {
+
+    min-height: 120px;
+
+    resize: vertical;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(37, 99, 235, .12);
+
+}
+
+
+
+/*=================================================
+COLORES
+=================================================*/
+.colors {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 18px;
+
+    margin-top: 15px;
+
+}
+
+.color-box {
+
+    background: #f8fbff;
+
+    border: 1px solid #dbe7ff;
+
+    border-radius: 18px;
+
+    padding: 16px;
+
+}
+
+.color-box input {
+
+    height: 60px;
+
+    padding: 4px;
+
+}
+
+
+
+/*=================================================
+CAPTCHA
+=================================================*/
+.captcha-box {
+
+    margin-top: 28px;
+
+    padding: 22px;
+
+    border-radius: 18px;
+
+    background: #f8fbff;
+
+    border: 1px solid #dbe7ff;
+
+}
+
+.captcha-box img {
+
+    max-width: 100%;
+
+    height: auto;
+
+    display: block;
+
+    margin: 14px auto;
+
+}
+
+
+
+/*=================================================
+BOTON
+=================================================*/
+button {
+
+    width: 100%;
+
+    border: none;
+
+    margin-top: 30px;
+
+    padding: 18px;
+
+    border-radius: 18px;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    color: #fff;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #4f46e5);
+
+    box-shadow:
+        0 15px 30px rgba(37, 99, 235, .28);
+
+    transition: .2s;
+
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+
+
+/*=================================================
+LINK LOGIN
+=================================================*/
+.login-link {
+
+    display: block;
+
+    text-align: center;
+
+    margin-top: 24px;
+
+    text-decoration: none;
+
+    color: #2563eb;
+
+    font-weight: bold;
+
+}
+
+
+
+/*=================================================
+ERROR
+=================================================*/
+.error {
+
+    background: #fee2e2;
+
+    color: #991b1b;
+
+    padding: 15px;
+
+    border-radius: 14px;
+
+    margin-top: 20px;
+
+}
+
+
+
+/*=================================================
+RESPONSIVE
+=================================================*/
+@media(max-width:1100px) {
+
+    .wrapper {
+        grid-template-columns: 1fr 480px;
+    }
+
+    .hero h1 {
+        font-size: 54px;
+    }
+
+}
+
+
+
+@media(max-width:950px) {
+
+    body {
+
+        overflow: auto;
+
+        padding: 15px;
+
+    }
+
+    .wrapper {
+
+        grid-template-columns: 1fr;
+
+        height: auto;
+
+    }
+
+    .hero {
+        padding: 45px 30px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .form-box {
+
+        height: auto;
+
+        overflow: visible;
+
+    }
+
+    .title h2 {
+
+        white-space: normal;
+
+        font-size: 34px;
+
+    }
+
+}
+
+
+
+@media(max-width:600px) {
+
+    .hero {
+        padding: 35px 25px;
+    }
+
+    .hero h1 {
+
+        font-size: 42px;
+
+        line-height: 1.1;
+
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .benefit {
+        font-size: 15px;
+    }
+
+    .form-box {
+        padding: 28px;
+    }
+
+    .title h2 {
+        font-size: 28px;
+    }
+
+    .colors {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/*=================================================
+LAYOUT PUBLICO REGISTRO
+=================================================*/
+body.public-layout {
+    margin: 0;
+    padding: 20px;
+    overflow: hidden;
+
+    background: linear-gradient(135deg,
+            #0f172a,
+            #2563eb);
+
+    height: 100vh;
+}
+
+body.public-layout .app {
+    width: 100%;
+    height: 100vh;
+}
+
+body.public-layout .main {
+
+    width: 100%;
+    height: calc(100vh - 40px);
+
+    margin: 0 !important;
+    padding: 0 !important;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+body.public-layout .container {
+
+    width: 100%;
+    height: 100%;
+
+    max-width: none;
+
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+/*=================================================
+WRAPPER
+=================================================*/
+
+body.public-layout .wrapper {
+
+    width: 100%;
+    max-width: 1180px;
+
+    height: 100vh;
+
+    display: grid;
+
+    grid-template-columns: 1fr 500px;
+
+    overflow: hidden;
+}
+
+/*=================================================
+PANEL IZQUIERDO
+=================================================*/
+
+.hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+/*=================================================
+FORMULARIO DERECHO
+=================================================*/
+.form-box {
+    height: 100vh;
+    overflow-y: auto;
+}
+
+/*=================================================
+SCROLL FORMULARIO
+=================================================*/
+
+body.public-layout .form-box::-webkit-scrollbar {
+    width: 10px;
+}
+
+body.public-layout .form-box::-webkit-scrollbar-track {
+    background: #edf2ff;
+}
+
+body.public-layout .form-box::-webkit-scrollbar-thumb {
+    background: #8ca6ff;
+    border-radius: 20px;
+}
+
+/*=================================================
+RESPONSIVE
+=================================================*/
+
+@media (max-width: 950px) {
+
+    body.public-layout {
+        overflow-y: auto;
+    }
+
+    body.public-layout .main {
+
+        height: auto;
+
+        min-height: auto;
+
+        overflow: visible;
+    }
+
+    body.public-layout .wrapper {
+
+        grid-template-columns: 1fr;
+
+        height: auto;
+
+        margin: 15px;
+    }
+
+    body.public-layout .hero {
+
+        height: auto;
+
+        padding: 40px 30px;
+    }
+
+    body.public-layout .form-box {
+
+        height: auto;
+
+        overflow: visible;
+
+        padding: 30px;
+    }
+}

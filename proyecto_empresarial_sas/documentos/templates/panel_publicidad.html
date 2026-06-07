@@ -1,0 +1,551 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}
+Panel Publicidad PRO
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/publicidad.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+HERO
+========================================= -->
+
+<section class="hero-admin">
+
+    <h1>
+        {{ empresa.nombre }}
+    </h1>
+
+    <p>
+        Administra la presencia pública de tu empresa.
+    </p>
+
+    <div class="url-box">
+
+        🌐 /empresa/{{ empresa.slug }}/
+
+    </div>
+
+</section>
+
+<!-- =========================================
+EMPRESA
+========================================= -->
+
+<section class="section">
+
+    <div class="card">
+
+        <h2>
+            ⚙️ Configuración Perfil Público
+        </h2>
+
+        <form method="POST" action="{% url 'documentos:editar_empresa' %}" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <div class="grid">
+
+                <!-- IZQUIERDA -->
+
+                <div>
+
+                    <label>
+                        Nombre empresa
+                    </label>
+
+                    <input type="text" name="nombre" value="{{ empresa.nombre }}" required>
+
+                    <label>
+                        Slogan
+                    </label>
+
+                    <input type="text" name="slogan" value="{{ empresa.slogan }}">
+
+                    <label>
+                        Descripción
+                    </label>
+
+                    <textarea name="descripcion">{{ empresa.descripcion }}</textarea>
+
+                    <label>
+                        Misión
+                    </label>
+
+                    <textarea name="mision">{{ empresa.mision }}</textarea>
+
+                    <label>
+                        Visión
+                    </label>
+
+                    <textarea name="vision">{{ empresa.vision }}</textarea>
+
+                </div>
+
+                <!-- DERECHA -->
+
+                <div>
+
+                    <label>
+                        Teléfono
+                    </label>
+
+                    <input type="text" name="telefono" value="{{ empresa.telefono }}">
+
+                    <label>
+                        WhatsApp
+                    </label>
+
+                    <input type="text" name="whatsapp" value="{{ empresa.whatsapp }}">
+
+                    <label>
+                        Correo
+                    </label>
+
+                    <input type="email" name="correo" value="{{ empresa.correo }}">
+
+                    <label>
+                        Dirección
+                    </label>
+
+                    <input type="text" name="direccion" value="{{ empresa.direccion }}">
+
+                    <label>
+                        Sitio web
+                    </label>
+
+                    <input type="url" name="sitio_web" value="{{ empresa.sitio_web }}">
+
+                    <label>
+                        Facebook
+                    </label>
+
+                    <input type="text" name="facebook" value="{{ empresa.facebook }}">
+
+                    <label>
+                        Instagram
+                    </label>
+
+                    <input type="text" name="instagram" value="{{ empresa.instagram }}">
+
+                    <label>
+                        LinkedIn
+                    </label>
+
+                    <input type="text" name="linkedin" value="{{ empresa.linkedin }}">
+
+                    <label>
+                        YouTube
+                    </label>
+
+                    <input type="text" name="youtube" value="{{ empresa.youtube }}">
+
+                </div>
+
+            </div>
+
+            <!-- IMÁGENES -->
+
+            <div class="grid mt-30">
+
+                <!-- LOGO -->
+
+                <div>
+
+                    <label>
+                        Logo
+                    </label>
+
+                    <input type="file" name="logo">
+
+                    {% if empresa.logo %}
+
+                    <img src="{{ empresa.logo.url }}" class="preview" alt="Logo empresa">
+
+                    {% endif %}
+
+                </div>
+
+                <!-- PORTADA -->
+
+                <div>
+
+                    <label>
+                        Portada
+                    </label>
+
+                    <input type="file" name="portada">
+
+                    {% if empresa.portada %}
+
+                    <img src="{{ empresa.portada.url }}" class="preview" alt="Portada empresa">
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <button type="submit" class="btn btn-success">
+
+                💾 Guardar Perfil
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<!-- =========================================
+SERVICIOS
+========================================= -->
+
+<section class="section">
+
+    <div class="card">
+
+        <h2>
+            🛠️ Servicios
+        </h2>
+
+        <form method="POST" action="{% url 'documentos:crear_servicio' %}" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <input type="hidden" id="servicio_id" name="servicio_id">
+
+            <label>Título</label>
+
+            <input type="text" id="servicio_titulo" name="titulo" required>
+
+            <label>Descripción</label>
+
+            <textarea id="servicio_descripcion" name="descripcion" required></textarea>
+
+            <label>URL Servicio</label>
+
+            <input type="text" id="servicio_url" name="url_servicio">
+
+            <label>Imagen</label>
+
+            <input type="file" name="imagen">
+
+            <button type="submit" class="btn">
+
+                💾 Guardar Servicio
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- LISTA SERVICIOS -->
+
+    <div class="grid">
+
+        {% for servicio in servicios %}
+
+        <article class="card">
+
+            {% if servicio.imagen %}
+            <img src="{{ servicio.imagen.url }}" class="preview" alt="{{ servicio.titulo }}">
+            {% endif %}
+
+            <h3>{{ servicio.titulo }}</h3>
+
+            <p>{{ servicio.descripcion }}</p>
+
+            {% if servicio.url_servicio %}
+            <div class="badge">
+                {{ servicio.url_servicio }}
+            </div>
+            {% endif %}
+
+            <div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
+
+                <button type="button" class="btn" data-id="{{ servicio.id }}" data-titulo="{{ servicio.titulo }}"
+                    data-descripcion="{{ servicio.descripcion }}" data-url="{{ servicio.url_servicio }}"
+                    onclick="editarServicio(this)">
+
+                    ✏️ Editar
+
+                </button>
+
+                <form method="POST" action="{% url 'documentos:eliminar_servicio' servicio.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('¿Deseas eliminar este servicio?');">
+
+                        🗑️ Eliminar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="card">
+
+            <p>
+                No hay servicios registrados.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+PORTAFOLIO
+========================================= -->
+
+<section class="section">
+
+    <div class="card">
+
+        <h2>
+            💼 Portafolio
+        </h2>
+
+        <form method="POST" action="{% url 'documentos:crear_proyecto' %}" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <input type="hidden" id="proyecto_id" name="proyecto_id">
+
+            <label>Título</label>
+
+            <input type="text" id="portafolio_titulo" name="titulo" required>
+
+            <label>Descripción</label>
+
+            <textarea id="portafolio_descripcion" name="descripcion"></textarea>
+
+            <label>Tecnología</label>
+
+            <input type="text" id="portafolio_tecnologia" name="tecnologia">
+
+            <label>Cliente</label>
+
+            <input type="text" id="portafolio_cliente" name="cliente">
+
+            <label>URL Portafolio</label>
+
+            <input type="text" id="portafolio_url" name="url_proyecto">
+
+            <label>Imagen</label>
+
+            <input type="file" name="imagen">
+
+            <button type="submit" class="btn">
+
+                💾 Guardar Portafolio
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- LISTA PORTAFOLIO -->
+
+    <div class="grid">
+
+        {% for portafolio in portafolios %}
+
+        <article class="card">
+
+            {% if portafolio.imagen %}
+            <img src="{{ portafolio.imagen.url }}" class="preview" alt="{{ portafolio.titulo }}">
+            {% endif %}
+
+            <h3>{{ portafolio.titulo }}</h3>
+
+            <p>{{ portafolio.descripcion }}</p>
+
+            {% if portafolio.tecnologia %}
+            <p>
+                <strong>Tecnología:</strong>
+                {{ portafolio.tecnologia }}
+            </p>
+            {% endif %}
+
+            {% if portafolio.cliente %}
+            <p>
+                <strong>Cliente:</strong>
+                {{ portafolio.cliente }}
+            </p>
+            {% endif %}
+
+            {% if portafolio.url_proyecto %}
+            <a href="{{ portafolio.url_proyecto }}" target="_blank" class="btn">
+
+                🌐 Ver Portafolio
+
+            </a>
+            {% endif %}
+
+            <div style="margin-top:15px; display:flex; gap:10px; flex-wrap:wrap;">
+
+                <button type="button" class="btn" data-id="{{ portafolio.id }}" data-titulo="{{ portafolio.titulo }}"
+                    data-descripcion="{{ portafolio.descripcion }}" data-tecnologia="{{ portafolio.tecnologia }}"
+                    data-cliente="{{ portafolio.cliente }}" data-url="{{ portafolio.url_proyecto }}"
+                    onclick="editarPortafolio(this)">
+
+                    ✏️ Editar
+
+                </button>
+
+                <form method="POST" action="{% url 'documentos:eliminar_proyecto' portafolio.id %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('¿Deseas eliminar este portafolio?');">
+
+                        🗑️ Eliminar
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="card">
+
+            <p>
+                No hay elementos en el portafolio.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<script>
+
+    function editarServicio(btn) {
+
+        document.getElementById("servicio_id").value =
+            btn.dataset.id;
+
+        document.getElementById("servicio_titulo").value =
+            btn.dataset.titulo;
+
+        document.getElementById("servicio_descripcion").value =
+            btn.dataset.descripcion;
+
+        document.getElementById("servicio_url").value =
+            btn.dataset.url;
+
+        document.getElementById("servicio_titulo")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+    }
+
+
+    function editarPortafolio(btn) {
+
+        document.getElementById("proyecto_id").value =
+            btn.dataset.id;
+
+        document.getElementById("portafolio_titulo").value =
+            btn.dataset.titulo;
+
+        document.getElementById("portafolio_descripcion").value =
+            btn.dataset.descripcion;
+
+        document.getElementById("portafolio_tecnologia").value =
+            btn.dataset.tecnologia;
+
+        document.getElementById("portafolio_cliente").value =
+            btn.dataset.cliente;
+
+        document.getElementById("portafolio_url").value =
+            btn.dataset.url;
+
+        document.getElementById("portafolio_titulo")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+    }
+
+</script>
+
+<!-- =========================================
+TESTIMONIOS
+========================================= -->
+
+<section class="section">
+
+    <div class="card">
+
+        <h2>
+            ⭐ Testimonios
+        </h2>
+
+        <form method="POST" action="{% url 'documentos:crear_testimonio' %}">
+
+            {% csrf_token %}
+
+            <label>
+                Nombre
+            </label>
+
+            <input type="text" name="nombre" required>
+
+            <label>
+                Cargo
+            </label>
+
+            <input type="text" name="cargo">
+
+            <label>
+                Comentario
+            </label>
+
+            <textarea name="comentario" required></textarea>
+
+            <button type="submit" class="btn">
+
+                💾 Guardar Testimonio
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

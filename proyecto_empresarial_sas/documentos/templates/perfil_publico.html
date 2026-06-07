@@ -1,0 +1,660 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{{ empresa.nombre }}
+{% endblock %}
+
+{% block body_class %}
+public-layout
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/publico.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =================================
+NAVBAR
+================================= -->
+
+<nav class="nav">
+
+    <div class="wrap nav-wrap">
+
+        <a href="#" class="brand">
+
+            {% if empresa.logo %}
+            <img src="{{ empresa.logo.url }}" alt="{{ empresa.nombre }}" loading="lazy">
+            {% endif %}
+
+            <span>{{ empresa.nombre }}</span>
+
+        </a>
+
+        <div class="nav-links">
+
+            <a href="#empresa">
+                Empresa
+            </a>
+
+            {% if servicios %}
+            <a href="#servicios">
+                Servicios
+            </a>
+            {% endif %}
+
+            <a href="#contacto">
+                Contacto
+            </a>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- =================================
+HERO
+================================= -->
+
+<section class="hero" style="
+    background-image:
+    linear-gradient(
+        rgba(3,7,18,.82),
+        rgba(3,7,18,.70)
+    ),
+    url('{% if empresa.portada %}{{ empresa.portada.url }}{% endif %}');
+">
+
+    <div class="hero-box">
+
+        {% if empresa.logo %}
+        <img src="{{ empresa.logo.url }}" alt="{{ empresa.nombre }}" class="logo-public" loading="lazy">
+        {% endif %}
+
+        <h1>
+            {{ empresa.nombre }}
+        </h1>
+
+        {% if empresa.slogan %}
+        <div class="slogan">
+            {{ empresa.slogan }}
+        </div>
+        {% endif %}
+
+        {% if empresa.descripcion %}
+        <p>
+            {{ empresa.descripcion }}
+        </p>
+        {% endif %}
+
+        <div class="hero-buttons">
+
+            <a href="#contacto" class="btn btn-primary">
+                Contactar
+            </a>
+
+            {% if servicios %}
+            <a href="#servicios" class="btn btn-secondary">
+                Ver Servicios
+            </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+EMPRESA
+================================= -->
+
+<section id="empresa" class="section">
+
+    <div class="wrap">
+
+        <h2 class="section-title">
+            Sobre Nosotros
+        </h2>
+
+        <p class="section-sub">
+            Conoce más acerca de nuestra empresa.
+        </p>
+
+        <div class="about-grid">
+
+            {% if empresa.descripcion %}
+            <div class="about-card">
+
+                <h3>
+                    Nuestra Historia
+                </h3>
+
+                <p>
+                    {{ empresa.descripcion }}
+                </p>
+
+            </div>
+            {% endif %}
+
+            {% if empresa.mision %}
+            <div class="about-card">
+
+                <h3>
+                    Misión
+                </h3>
+
+                <p>
+                    {{ empresa.mision }}
+                </p>
+
+            </div>
+            {% endif %}
+
+            {% if empresa.vision %}
+            <div class="about-card">
+
+                <h3>
+                    Visión
+                </h3>
+
+                <p>
+                    {{ empresa.vision }}
+                </p>
+
+            </div>
+            {% endif %}
+
+            {% if empresa.valor1 or empresa.valor2 or empresa.valor3 or empresa.valor4 %}
+
+            <div class="about-card">
+
+                <h3>
+                    Nuestros Valores
+                </h3>
+
+                <div class="feature-list">
+
+                    {% if empresa.valor1 %}
+                    <div class="feature">
+                        ✓ {{ empresa.valor1 }}
+                    </div>
+                    {% endif %}
+
+                    {% if empresa.valor2 %}
+                    <div class="feature">
+                        ✓ {{ empresa.valor2 }}
+                    </div>
+                    {% endif %}
+
+                    {% if empresa.valor3 %}
+                    <div class="feature">
+                        ✓ {{ empresa.valor3 }}
+                    </div>
+                    {% endif %}
+
+                    {% if empresa.valor4 %}
+                    <div class="feature">
+                        ✓ {{ empresa.valor4 }}
+                    </div>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =================================
+SERVICIOS
+================================= -->
+
+{% if servicios and empresa.mostrar_servicios %}
+
+<section id="servicios" class="section alt-section">
+
+    <div class="wrap">
+
+        <h2 class="section-title">
+            Nuestros Servicios
+        </h2>
+
+        <p class="section-sub">
+            Soluciones diseñadas para ayudarte a crecer.
+        </p>
+
+        <div class="grid">
+
+            {% for servicio in servicios %}
+
+            <div class="card">
+
+                {% if servicio.imagen %}
+                <img src="{{ servicio.imagen.url }}" alt="{{ servicio.titulo }}" loading="lazy">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h3>
+                        {{ servicio.titulo }}
+                    </h3>
+
+                    <p>
+                        {{ servicio.descripcion }}
+                    </p>
+
+                    {% if servicio.url_servicio %}
+
+                    <a href="{{ servicio.url_servicio }}" target="_blank" rel="noopener noreferrer" class="card-link">
+
+                        {{ servicio.boton_texto|default:"Ver más" }}
+
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+<!-- =================================
+PORTAFOLIO
+================================= -->
+
+{% if proyectos and empresa.mostrar_portafolio %}
+
+<section id="portafolio" class="section">
+
+    <div class="wrap">
+
+        <h2 class="section-title">
+            Nuestro Portafolio
+        </h2>
+
+        <p class="section-sub">
+            Algunos proyectos desarrollados por nuestro equipo.
+        </p>
+
+        <div class="grid">
+
+            {% for item in proyectos %}
+
+            <div class="card">
+
+                {% if item.imagen %}
+                <img src="{{ item.imagen.url }}" alt="{{ item.titulo }}" loading="lazy">
+                {% endif %}
+
+                <div class="card-body">
+
+                    <h3>
+                        {{ item.titulo }}
+                    </h3>
+
+                    {% if item.descripcion %}
+                    <p>
+                        {{ item.descripcion }}
+                    </p>
+                    {% endif %}
+
+                    {% if item.cliente %}
+                    <div class="portfolio-info">
+                        <strong>Cliente:</strong>
+                        {{ item.cliente }}
+                    </div>
+                    {% endif %}
+
+                    {% if item.tecnologia %}
+                    <div class="portfolio-info">
+                        <strong>Tecnologías:</strong>
+                        {{ item.tecnologia }}
+                    </div>
+                    {% endif %}
+
+                    {% if item.url_proyecto %}
+                    <a href="{{ item.url_proyecto }}" target="_blank" rel="noopener noreferrer" class="card-link">
+
+                        Ver Proyecto →
+
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =================================
+TESTIMONIOS
+================================= -->
+
+{% if testimonios %}
+
+<section class="section alt-section">
+
+    <div class="wrap">
+
+        <h2 class="section-title">
+            Lo Que Dicen Nuestros Clientes
+        </h2>
+
+        <p class="section-sub">
+            Opiniones reales de quienes han trabajado con nosotros.
+        </p>
+
+        <div class="grid">
+
+            {% for t in testimonios %}
+
+            <div class="card">
+
+                <div class="card-body">
+
+                    {% if t.foto %}
+                    <img src="{{ t.foto.url }}" alt="{{ t.nombre }}" class="testimonio-foto" loading="lazy">
+                    {% endif %}
+
+                    <h3>
+                        {{ t.nombre }}
+                    </h3>
+
+                    {% if t.cargo %}
+                    <div class="testimonio-cargo">
+                        {{ t.cargo }}
+                    </div>
+                    {% endif %}
+
+                    <p>
+                        "{{ t.comentario }}"
+                    </p>
+
+                    <div class="rating">
+                        {% for i in "12345" %}
+                        {% if forloop.counter <= t.calificacion %} ⭐ {% endif %} {% endfor %} </div>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- =================================
+VIDEO CORPORATIVO
+================================= -->
+
+{% if empresa.youtube %}
+
+<section class="video-section">
+
+    <div class="wrap">
+
+        <h2 class="section-title">
+            Conoce Más Sobre Nosotros
+        </h2>
+
+        <p class="section-sub">
+            Mira nuestro video corporativo.
+        </p>
+
+        <div class="video-center">
+
+            <iframe src="{{ empresa.youtube }}" title="Video corporativo" loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+<!-- =================================
+UBICACION
+================================= -->
+
+{% if empresa.google_maps %}
+
+<section class="section">
+
+    <div class="wrap">
+
+        <h2 class="section-title">
+            Nuestra Ubicación
+        </h2>
+
+        <div class="map-container">
+
+            <iframe src="{{ empresa.google_maps }}" width="100%" height="450" style="border:0" loading="lazy"
+                allowfullscreen>
+            </iframe>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+<!-- =================================
+CONTACTO
+================================= -->
+
+{% if empresa.mostrar_contacto %}
+
+<section id="contacto" class="contacto-final">
+
+    <div class="wrap">
+
+        <div class="contact-center">
+
+            <span class="mini-tag">
+                Contáctanos
+            </span>
+
+            <h2>
+                Hablemos de tu próximo proyecto
+            </h2>
+
+            <p class="sub-contact">
+                Estamos listos para ayudarte.
+            </p>
+
+            <div class="contact-card-pro">
+
+                <div class="datos-contacto">
+
+                    {% if empresa.telefono %}
+                    <div class="dato">
+
+                        <h4>
+                            Teléfono
+                        </h4>
+
+                        <p>
+                            {{ empresa.telefono }}
+                        </p>
+
+                    </div>
+                    {% endif %}
+
+                    {% if empresa.correo %}
+                    <div class="dato">
+
+                        <h4>
+                            Correo
+                        </h4>
+
+                        <p>
+                            {{ empresa.correo }}
+                        </p>
+
+                    </div>
+                    {% endif %}
+
+                    {% if empresa.direccion %}
+                    <div class="dato">
+
+                        <h4>
+                            Dirección
+                        </h4>
+
+                        <p>
+                            {{ empresa.direccion }}
+                        </p>
+
+                    </div>
+                    {% endif %}
+
+                    {% if empresa.horario %}
+                    <div class="dato">
+
+                        <h4>
+                            Horario
+                        </h4>
+
+                        <p>
+                            {{ empresa.horario }}
+                        </p>
+
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <div class="acciones-contacto">
+
+                    {% if empresa.whatsapp %}
+
+                    <a href="https://wa.me/{{ empresa.whatsapp }}?text={{ empresa.mensaje_whatsapp|urlencode }}"
+                        target="_blank" rel="noopener noreferrer" class="btn-contact whatsapp">
+
+                        WhatsApp
+
+                    </a>
+
+                    {% endif %}
+
+                    {% if empresa.facebook %}
+                    <a href="{{ empresa.facebook }}" target="_blank" rel="noopener noreferrer"
+                        class="btn-contact facebook">
+
+                        Facebook
+
+                    </a>
+                    {% endif %}
+
+                    {% if empresa.instagram %}
+                    <a href="{{ empresa.instagram }}" target="_blank" rel="noopener noreferrer"
+                        class="btn-contact instagram">
+
+                        Instagram
+
+                    </a>
+                    {% endif %}
+
+                    {% if empresa.linkedin %}
+                    <a href="{{ empresa.linkedin }}" target="_blank" rel="noopener noreferrer"
+                        class="btn-contact linkedin">
+
+                        LinkedIn
+
+                    </a>
+                    {% endif %}
+
+                    {% if empresa.sitio_web %}
+                    <a href="{{ empresa.sitio_web }}" target="_blank" rel="noopener noreferrer" class="btn-contact web">
+
+                        Sitio Web
+
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+<!-- =================================
+FOOTER
+================================= -->
+
+<footer class="footer-pro">
+
+    <div class="wrap">
+
+        <h3>
+            {{ empresa.nombre }}
+        </h3>
+
+        {% if empresa.slogan %}
+        <p class="footer-slogan">
+            {{ empresa.slogan }}
+        </p>
+        {% endif %}
+
+        <p class="footer-copy">
+            © {% now "Y" %} {{ empresa.nombre }}.
+            Todos los derechos reservados.
+        </p>
+
+        <p class="footer-mini">
+            Perfil empresarial generado con Drive PRO.
+        </p>
+
+    </div>
+
+</footer>
+
+{% endblock %}

@@ -1,0 +1,495 @@
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+
+    margin: 0;
+
+    padding: 0;
+
+    overflow-x: hidden;
+
+    background: #f1f5f9;
+
+    font-family: Arial, sans-serif;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 78px;
+
+    z-index: 1200;
+
+    background:
+        linear-gradient(135deg,
+            #0f172a,
+            #1e3a8a);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 30px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .15);
+}
+
+/* =========================================================
+   LEFT TOPBAR
+========================================================= */
+
+.topbar-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+}
+
+/* =========================================================
+   MENU BUTTON
+========================================================= */
+
+.menu-btn {
+
+    width: 50px;
+
+    height: 50px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, .12);
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: .25s;
+}
+
+.menu-btn:hover {
+
+    background: rgba(255, 255, 255, .22);
+
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 800;
+
+    text-decoration: none;
+}
+
+.brand-icon {
+
+    width: 54px;
+
+    height: 54px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #4f46e5);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    box-shadow:
+        0 10px 22px rgba(37, 99, 235, .35);
+}
+
+/* =========================================================
+   RIGHT TOPBAR
+========================================================= */
+
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    position: relative;
+
+    z-index: 1500;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+.search-box input {
+
+    width: 280px;
+
+    height: 48px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 16px;
+
+    padding-left: 48px;
+
+    padding-right: 18px;
+
+    background: rgba(255, 255, 255, .12);
+
+    color: white;
+
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+
+    color: rgba(255, 255, 255, .7);
+}
+
+.search-icon {
+
+    position: absolute;
+
+    left: 18px;
+
+    color: white;
+
+    font-size: 15px;
+
+    z-index: 10;
+}
+
+/* =========================================================
+   PROFILE MINI
+========================================================= */
+
+.profile-mini {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 14px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, .12);
+
+    cursor: pointer;
+
+    transition: .25s;
+}
+
+.profile-mini:hover {
+
+    background: rgba(255, 255, 255, .18);
+}
+
+.profile-avatar {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #4f46e5);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    font-weight: 800;
+
+    font-size: 18px;
+}
+
+.profile-info {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.profile-name {
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.profile-role {
+
+    color: rgba(255, 255, 255, .7);
+
+    font-size: 12px;
+}
+
+/* =========================================================
+   DROPDOWN
+========================================================= */
+
+.profile-dropdown {
+
+    position: absolute;
+
+    top: 65px;
+
+    right: 0;
+
+    width: 240px;
+
+    background: white;
+
+    border-radius: 20px;
+
+    padding: 14px;
+
+    box-shadow:
+        0 15px 35px rgba(0, 0, 0, .12);
+
+    border: 1px solid #e2e8f0;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: .25s;
+
+    z-index: 2000;
+}
+
+.profile-dropdown.show-dropdown {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.profile-dropdown a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    border-radius: 14px;
+
+    text-decoration: none;
+
+    color: #0f172a;
+
+    font-weight: 600;
+
+    transition: .2s;
+}
+
+.profile-dropdown a:hover {
+
+    background: #eff6ff;
+
+    color: #2563eb;
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    top: 78px;
+
+    left: 0;
+
+    width: 290px;
+
+    height: calc(100vh - 78px);
+
+    background: white;
+
+    border-right: 1px solid #e2e8f0;
+
+    padding: 28px 22px;
+
+    overflow-y: auto;
+
+    z-index: 1000;
+
+    transition: .3s;
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+
+    margin-left: 290px;
+
+    background: #f1f5f9;
+}
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.overlay {
+
+    display: none;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px) {
+
+    .sidebar {
+
+        left: -290px;
+    }
+
+    .sidebar.active {
+
+        left: 0;
+    }
+
+    .overlay.active {
+
+        display: block;
+
+        position: fixed;
+
+        inset: 0;
+
+        background: rgba(0, 0, 0, .45);
+
+        z-index: 950;
+    }
+
+    .main {
+
+        margin-left: 0;
+    }
+}
+
+@media(max-width:850px) {
+
+    .profile-info {
+
+        display: none;
+    }
+
+    .search-box {
+
+        display: none;
+    }
+
+    .topbar {
+
+        padding: 0 18px;
+    }
+
+    .main {
+
+        padding: 26px;
+
+        padding-top: 110px;
+    }
+}
+
+@media(max-width:600px) {
+
+    .main {
+
+        padding: 18px;
+
+        padding-top: 105px;
+    }
+
+    .brand span {
+
+        display: none;
+    }
+}

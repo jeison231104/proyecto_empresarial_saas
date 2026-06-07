@@ -1,0 +1,22 @@
+# Entorno virtual
+venv/
+
+# Variables sensibles
+.env
+
+# Django
+media/
+staticfiles/
+
+# Python
+__pycache__/
+*.pyc
+
+# Cache
+django_cache/
+
+# Backups
+backup.sql
+
+# VS Code
+.vscode/

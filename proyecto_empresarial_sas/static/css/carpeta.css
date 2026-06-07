@@ -1,0 +1,602 @@
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+========================================================= */
+
+.carpetas-container {
+
+    width: 100%;
+
+    max-width: 1500px;
+
+    margin: auto;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero-carpetas {
+
+    background:
+        linear-gradient(135deg,
+            #0f172a,
+            #1d4ed8);
+
+    color: white;
+
+    padding: 45px;
+
+    border-radius: 30px;
+
+    margin-bottom: 35px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, .12);
+}
+
+.hero-carpetas h1 {
+
+    font-size: 52px;
+
+    margin-bottom: 14px;
+}
+
+.hero-carpetas p {
+
+    font-size: 18px;
+
+    opacity: .92;
+
+    max-width: 850px;
+
+    line-height: 1.7;
+}
+
+/* =========================================================
+   GRID CARPETAS
+========================================================= */
+
+.grid-carpetas {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(300px, 1fr));
+
+    gap: 24px;
+}
+
+/* =========================================================
+   CARD CARPETA
+========================================================= */
+
+.carpeta-card {
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 28px;
+
+    position: relative;
+
+    overflow: hidden;
+
+    transition: .25s;
+
+    border: 1px solid #dbe3ef;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .05);
+}
+
+.carpeta-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 18px 35px rgba(0, 0, 0, .10);
+}
+
+/* =========================================================
+   ICONO
+========================================================= */
+
+.carpeta-icon {
+
+    width: 74px;
+
+    height: 74px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #4f46e5);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 36px;
+
+    color: white;
+
+    margin-bottom: 22px;
+}
+
+/* =========================================================
+   TITULOS
+========================================================= */
+
+.carpeta-card h2 {
+
+    font-size: 26px;
+
+    margin-bottom: 12px;
+
+    color: #0f172a;
+}
+
+.carpeta-card p {
+
+    color: #64748b;
+
+    line-height: 1.7;
+
+    margin-bottom: 24px;
+
+    font-size: 15px;
+}
+
+/* =========================================================
+   BADGES
+========================================================= */
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 8px 14px;
+
+    border-radius: 999px;
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 18px;
+}
+
+/* =========================================================
+   BOTONES
+========================================================= */
+
+.btn-folder {
+
+    width: 100%;
+
+    border: none;
+
+    padding: 15px;
+
+    border-radius: 16px;
+
+    background:
+        linear-gradient(135deg,
+            #2563eb,
+            #4f46e5);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+.btn-folder:hover {
+
+    transform: translateY(-2px);
+
+    opacity: .96;
+}
+
+/* =========================================================
+   SUBCARPETAS
+========================================================= */
+
+.subcarpetas {
+
+    margin-top: 20px;
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+}
+
+.subcarpeta {
+
+    padding: 10px 14px;
+
+    background: #f1f5f9;
+
+    border-radius: 12px;
+
+    font-size: 13px;
+
+    color: #334155;
+
+    font-weight: 600;
+}
+
+/* =========================================================
+   ESTADISTICAS
+========================================================= */
+
+.stats-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px, 1fr));
+
+    gap: 22px;
+
+    margin-bottom: 35px;
+}
+
+.stat-card {
+
+    background: white;
+
+    padding: 28px;
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 8px 20px rgba(0, 0, 0, .05);
+
+    border: 1px solid #dbe3ef;
+}
+
+.stat-card h3 {
+
+    font-size: 16px;
+
+    color: #64748b;
+
+    margin-bottom: 12px;
+}
+
+.stat-card .number {
+
+    font-size: 38px;
+
+    font-weight: 800;
+
+    color: #0f172a;
+}
+
+/* =========================================================
+   BREADCRUMB
+========================================================= */
+
+.breadcrumb {
+
+    display: flex;
+
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-bottom: 28px;
+
+    font-size: 14px;
+}
+
+.breadcrumb a {
+
+    color: #2563eb;
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.breadcrumb span {
+
+    color: #64748b;
+}
+
+/* =========================================================
+   TABLA ARCHIVOS
+========================================================= */
+
+.archivos-box {
+
+    background: white;
+
+    border-radius: 24px;
+
+    padding: 28px;
+
+    margin-top: 35px;
+
+    overflow-x: auto;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .05);
+}
+
+.archivos-box table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+}
+
+.archivos-box th {
+
+    background: #f8fafc;
+
+    padding: 16px;
+
+    text-align: left;
+
+    font-size: 14px;
+
+    color: #334155;
+}
+
+.archivos-box td {
+
+    padding: 16px;
+
+    border-bottom: 1px solid #e2e8f0;
+
+    font-size: 14px;
+}
+
+.archivos-box tr:hover {
+
+    background: #f8fafc;
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-box {
+
+    background: white;
+
+    padding: 60px 30px;
+
+    border-radius: 28px;
+
+    text-align: center;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .05);
+}
+
+.empty-box h2 {
+
+    font-size: 34px;
+
+    margin-bottom: 14px;
+
+    color: #0f172a;
+}
+
+.empty-box p {
+
+    color: #64748b;
+
+    font-size: 16px;
+
+    max-width: 700px;
+
+    margin: auto;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:900px) {
+
+    .hero-carpetas {
+
+        padding: 34px;
+    }
+
+    .hero-carpetas h1 {
+
+        font-size: 40px;
+    }
+
+    .stats-grid {
+
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:600px) {
+
+    .hero-carpetas {
+
+        padding: 28px;
+    }
+
+    .hero-carpetas h1 {
+
+        font-size: 32px;
+    }
+
+    .hero-carpetas p {
+
+        font-size: 16px;
+    }
+
+    .grid-carpetas {
+
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .carpeta-card {
+
+        padding: 22px;
+    }
+
+    .archivos-box {
+
+        padding: 20px;
+    }
+}
+
+/*=========================================
+SUBCARPETAS ESTILO DASHBOARD
+=========================================*/
+
+.subcarpetas-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.folder-card {
+    position: relative;
+
+    background: #ffffff;
+
+    border: 1px solid #dbe5f4;
+
+    border-radius: 24px;
+
+    padding: 22px;
+
+    min-height: 190px;
+
+    transition: .25s;
+
+    box-shadow:
+        0 6px 18px rgba(0, 0, 0, .05);
+}
+
+.folder-card:hover {
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 15px 30px rgba(0, 0, 0, .10);
+}
+
+.folder-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.folder-icon {
+    width: 56px;
+    height: 56px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(135deg,
+            #4f6cf7,
+            #3456e8);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #fff;
+
+    font-size: 28px;
+
+    margin-bottom: 18px;
+}
+
+.folder-card h3 {
+    font-size: 20px;
+    font-weight: 700;
+
+    color: #0f172a;
+
+    margin-bottom: 14px;
+}
+
+.folder-role {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 7px 14px;
+
+    border-radius: 999px;
+
+    background: #eaf1ff;
+
+    color: #2563eb;
+
+    font-size: 12px;
+
+    font-weight: 600;
+}
+
+.delete-folder {
+    position: absolute;
+
+    top: 18px;
+    right: 18px;
+
+    width: 42px;
+    height: 42px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: #4f6cf7;
+
+    color: #fff;
+
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-folder:hover {
+    transform: scale(1.05);
+}

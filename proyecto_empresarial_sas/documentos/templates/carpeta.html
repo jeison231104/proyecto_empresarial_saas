@@ -1,0 +1,314 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+{{ carpeta.nombre }} | Drive PRO
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/carpeta.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+HEADER
+========================================= -->
+
+<section class="box">
+
+    <div class="header-flex">
+
+        <div>
+
+            <h1>
+                📁 {{ carpeta.nombre }}
+            </h1>
+
+            <p class="area-text">
+
+                Área:
+
+                <strong>
+                    {{ carpeta.get_tipo_display }}
+                </strong>
+
+            </p>
+
+        </div>
+
+        <div class="badge">
+
+            {{ subcarpetas|length }}
+            subcarpetas ·
+
+            {{ documentos|length }}
+            archivos
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================================
+ACCIONES
+========================================= -->
+
+<section class="top-actions">
+
+    <a href="{% url 'documentos:dashboard' %}" class="btn-secondary">
+        ⬅ Dashboard
+    </a>
+
+    {% if carpeta.padre %}
+
+    <a href="{% url 'documentos:ver_carpeta' carpeta.padre.id %}" class="btn-secondary">
+        ↩ Volver
+    </a>
+
+    {% endif %}
+
+    {% if puede_crear %}
+
+    <button onclick="openModal('modalCarpeta')" class="btn">
+        ➕ Nueva Subcarpeta
+    </button>
+    {% endif %}
+
+</section>
+
+<!-- =========================================
+SUBIR ARCHIVO
+========================================= -->
+
+{% if puede_crear %}
+
+<section class="box">
+
+    <h2 class="box-title">
+        📤 Subir archivo
+    </h2>
+
+    <form method="POST" enctype="multipart/form-data" action="{% url 'documentos:subir_archivo_carpeta' carpeta.id %}">
+
+        {% csrf_token %}
+
+        <input type="text" name="titulo" placeholder="Nombre opcional">
+
+        <input type="file" name="archivo" required accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg,.ppt,.pptx">
+
+        <button class="btn">
+            Subir Archivo
+        </button>
+
+    </form>
+
+</section>
+
+{% endif %}
+
+<!-- =========================================
+SUBCARPETAS
+========================================= -->
+
+<section>
+
+    <h2 class="section-title">
+        📂 Subcarpetas
+    </h2>
+
+    <div class="subcarpetas-grid">
+
+        {% for sub in subcarpetas %}
+
+        <article class="folder-card">
+
+            {% if puede_eliminar %}
+
+            <form method="POST" action="{% url 'documentos:eliminar_carpeta' sub.id %}"
+                onsubmit="return confirm('¿Eliminar carpeta y contenido?')">
+
+                {% csrf_token %}
+
+                <button type="submit" class="delete-folder">
+                    <i class="fa-solid fa-trash"></i>
+                </button>
+
+            </form>
+
+            {% endif %}
+
+            <a href="{% url 'documentos:ver_carpeta' sub.id %}" class="folder-link">
+
+                <div class="folder-icon">
+                    <i class="fa-solid fa-folder"></i>
+                </div>
+
+                <h3>
+                    {{ sub.nombre }}
+                </h3>
+
+                <span class="folder-role">
+                    🔒 {{ carpeta.get_tipo_display }}
+                </span>
+
+            </a>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty">
+            No hay subcarpetas todavía
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- =========================================
+DOCUMENTOS
+========================================= -->
+
+<section>
+
+    <h2 class="section-title">
+        📄 Documentos
+    </h2>
+
+    <div class="grid">
+
+        {% for doc in documentos %}
+
+        <article class="card doc-card">
+
+            {% if puede_eliminar %}
+
+            <form method="POST" action="{% url 'documentos:eliminar_documento' doc.id %}"
+                onsubmit="return confirm('¿Eliminar documento?')">
+
+                {% csrf_token %}
+
+                <button type="submit" class="delete-btn">
+                    ✖
+                </button>
+
+            </form>
+
+            {% endif %}
+
+            <div class="icon">
+
+                {% with nombre=doc.archivo.name|lower %}
+
+                {% if ".jpg" in nombre or ".jpeg" in nombre or ".png" in nombre %}
+                🖼️
+
+                {% elif ".pdf" in nombre %}
+                📄
+
+                {% elif ".xls" in nombre or ".xlsx" in nombre %}
+                📊
+
+                {% elif ".doc" in nombre or ".docx" in nombre %}
+                📝
+
+                {% elif ".ppt" in nombre or ".pptx" in nombre %}
+                📽️
+
+                {% else %}
+                📁
+                {% endif %}
+
+                {% endwith %}
+
+            </div>
+
+            <h3 class="doc-title">
+                {{ doc.titulo|default:"Documento" }}
+            </h3>
+
+            <div class="doc-actions">
+
+                <a href="{% url 'documentos:ver_documento_seguro' doc.id %}" target="_blank" class="btn-secondary">
+                    🔍 Ver
+                </a>
+
+                <button class="btn" type="button" data-url="{% url 'documentos:ver_documento_seguro' doc.id %}"
+                    onclick="copiarLink(this.dataset.url)">
+                    Compartir
+                </button>
+
+            </div>
+
+        </article>
+
+        {% empty %}
+
+        <div class="empty">
+            No hay documentos todavía
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- =========================================
+MODAL
+========================================= -->
+
+{% if puede_crear %}
+
+<div id="modalCarpeta" class="modal">
+
+    <div class="modal-box">
+
+        <h2>
+            📂 Crear Subcarpeta
+        </h2>
+
+        <form method="POST" action="{% url 'documentos:crear_subcarpeta' carpeta.id %}">
+
+            {% csrf_token %}
+
+            <input type="text" name="nombre" placeholder="Nombre subcarpeta" required>
+
+            <small>
+
+                La subcarpeta heredará los permisos de:
+
+                <strong>
+                    {{ carpeta.nombre }}
+                </strong>
+
+            </small>
+
+            <button class="btn">
+                Crear Subcarpeta
+            </button>
+
+        </form>
+        <button onclick="closeModal('modalCarpeta')" class="btn-danger">
+            Cerrar
+        </button>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+
+<script src="{% static 'js/modal.js' %}"></script>
+
+<script src="{% static 'js/drive.js' %}"></script>
+
+{% endblock %}

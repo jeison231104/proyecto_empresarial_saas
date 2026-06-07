@@ -1,0 +1,299 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Usuarios | Drive PRO
+{% endblock %}
+
+{% block extra_css %}
+
+<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+
+{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+PAGE HEADER
+===================================================== -->
+
+<div class="page-header">
+
+    <div class="page-title">
+
+        <div class="page-icon">
+            👥
+        </div>
+
+        <div>
+
+            <h1>
+                Gestión de Usuarios
+            </h1>
+
+            <p class="page-subtitle">
+                Administra usuarios y permisos de la empresa
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- =====================================================
+CREAR USUARIO
+===================================================== -->
+
+<section class="box">
+
+    <div class="section-title">
+
+        <h2>
+            ➕ Crear usuario
+        </h2>
+
+    </div>
+
+    <form method="POST" action="{% url 'documentos:crear_usuario' %}">
+
+        {% csrf_token %}
+
+        <div class="grid usuarios-grid">
+
+            <!-- USERNAME -->
+            <div class="form-group">
+
+                <label>
+                    Usuario
+                </label>
+
+                <input type="text" name="username" placeholder="Usuario" required>
+
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="form-group">
+
+                <label>
+                    Contraseña
+                </label>
+
+                <input type="password" name="password" placeholder="Contraseña" required>
+
+            </div>
+
+            <!-- ROL -->
+            <div class="form-group">
+
+                <label>
+                    Rol
+                </label>
+
+                <select name="rol">
+
+                    <option value="gerente">
+                        Gerente
+                    </option>
+
+                    <option value="contador">
+                        Contador
+                    </option>
+
+                    <option value="rrhh">
+                        RRHH
+                    </option>
+
+                    <option value="marketing">
+                        Marketing
+                    </option>
+
+                    <option value="operaciones">
+                        Operaciones
+                    </option>
+
+                    <option value="consulta">
+                        Consulta
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- CARGO -->
+            <div class="form-group">
+
+                <label>
+                    Cargo
+                </label>
+
+                <input type="text" name="cargo" placeholder="Cargo">
+
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button class="btn" type="submit">
+
+                Crear usuario
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+<!-- =====================================================
+USUARIOS
+===================================================== -->
+
+<section class="box">
+
+    <div class="section-title">
+
+        <h2>
+            📋 Usuarios registrados
+        </h2>
+
+    </div>
+
+    {% if usuarios %}
+
+    <div class="grid usuarios-cards">
+
+        {% for u in usuarios %}
+
+        <article class="card usuario-card">
+
+            <h3>
+                {{ u.user.username }}
+            </h3>
+
+            <div class="info-grid">
+
+                <div class="info-item">
+
+                    <label>
+                        Rol actual
+                    </label>
+
+                    <span class="badge">
+
+                        {{ u.get_rol_display }}
+
+                    </span>
+
+                </div>
+
+                <div class="info-item">
+
+                    <label>
+                        Cargo
+                    </label>
+
+                    <span>
+
+                        {{ u.cargo|default:"Sin cargo" }}
+
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- EDITAR -->
+
+            <form method="POST" action="{% url 'documentos:editar_usuario' u.id %}">
+
+                {% csrf_token %}
+
+                <label>
+                    Cambiar rol
+                </label>
+
+                <select name="rol">
+
+                    <option value="gerente" {% if u.rol == "gerente" %}selected{% endif %}>
+                        Gerente
+                    </option>
+
+                    <option value="contador" {% if u.rol == "contador" %}selected{% endif %}>
+                        Contador
+                    </option>
+
+                    <option value="rrhh" {% if u.rol == "rrhh" %}selected{% endif %}>
+                        RRHH
+                    </option>
+
+                    <option value="marketing" {% if u.rol == "marketing" %}selected{% endif %}>
+                        Marketing
+                    </option>
+
+                    <option value="operaciones" {% if u.rol == "operaciones" %}selected{% endif %}>
+                        Operaciones
+                    </option>
+
+                    <option value="consulta" {% if u.rol == "consulta" %}selected{% endif %}>
+                        Consulta
+                    </option>
+
+                </select>
+
+                <label>
+                    Cargo
+                </label>
+
+                <input type="text" name="cargo" value="{{ u.cargo }}">
+
+                <div class="actions">
+
+                    <button class="btn" type="submit">
+
+                        Guardar cambios
+
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- ELIMINAR -->
+
+            <form method="POST" action="{% url 'documentos:eliminar_usuario' u.id %}"
+                onsubmit="return confirm('¿Eliminar usuario?')">
+
+                {% csrf_token %}
+
+                <button class="btn btn-danger" type="submit">
+
+                    Eliminar
+
+                </button>
+
+            </form>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-box">
+
+        <p>
+            No hay usuarios registrados
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

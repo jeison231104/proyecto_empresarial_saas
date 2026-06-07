@@ -1,0 +1,311 @@
+/*=================================================
+RESPONSIVE GLOBAL
+=================================================*/
+
+
+/*=================================================
+LAPTOP
+=================================================*/
+@media(max-width:1200px) {
+
+    .container {
+        padding: 25px;
+    }
+
+    .grid {
+        grid-template-columns:
+            repeat(auto-fit, minmax(280px, 1fr));
+    }
+
+}
+
+
+
+/*=================================================
+TABLET
+=================================================*/
+@media(max-width:992px) {
+
+    .topbar {
+        padding: 0 20px;
+    }
+
+    .brand {
+        font-size: 22px;
+    }
+
+    .sidebar {
+
+        left: -280px;
+
+        width: 260px;
+    }
+
+    .sidebar.active {
+
+        left: 0;
+    }
+
+    .main {
+
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 95px 20px 30px;
+    }
+
+    .container {
+        padding: 0;
+    }
+
+    .card {
+        padding: 24px;
+    }
+
+    .dashboard-grid,
+    .cards-grid,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    table {
+        min-width: 700px;
+    }
+
+}
+
+
+
+/*=================================================
+MOBILE
+=================================================*/
+@media(max-width:768px) {
+
+    body {
+        overflow-x: hidden;
+    }
+
+    .topbar {
+        height: 65px;
+        padding: 0 16px;
+    }
+
+    .brand {
+        font-size: 19px;
+    }
+
+    .menu-btn {
+        font-size: 28px;
+    }
+
+    .sidebar {
+
+        top: 65px;
+
+        height: calc(100vh - 65px);
+    }
+
+    .main {
+
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 85px 15px 25px;
+    }
+
+    .container {
+        width: 100%;
+    }
+
+    .card {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .card h2,
+    .card h3 {
+        font-size: 22px;
+    }
+
+    h1 {
+        font-size: 30px !important;
+    }
+
+    h2 {
+        font-size: 24px !important;
+    }
+
+    .btn,
+    button {
+        width: 100%;
+    }
+
+    .actions {
+        flex-direction: column;
+    }
+
+    input,
+    select,
+    textarea {
+        font-size: 14px;
+    }
+
+    table {
+        min-width: 620px;
+    }
+
+}
+
+
+
+/*=================================================
+SMALL MOBILE
+=================================================*/
+@media(max-width:480px) {
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .brand {
+        font-size: 17px;
+    }
+
+    .sidebar {
+        width: 240px;
+    }
+
+    .main {
+
+        margin-left: 0;
+
+        width: 100%;
+
+        padding: 80px 12px 20px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+
+    .card h2,
+    .card h3 {
+        font-size: 20px;
+    }
+
+    h1 {
+        font-size: 26px !important;
+    }
+
+    h2 {
+        font-size: 22px !important;
+    }
+
+    .alert {
+        padding: 12px;
+        font-size: 14px;
+    }
+
+    .btn,
+    button {
+        padding: 14px;
+        font-size: 14px;
+    }
+
+    .user-box {
+        padding: 18px;
+    }
+
+}
+
+
+
+/*=================================================
+PUBLICO RESPONSIVE
+=================================================*/
+@media(max-width:900px) {
+
+    .nav-wrap {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .hero-box {
+        padding: 48px 35px;
+    }
+
+    .about,
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-card-pro {
+        padding: 40px;
+    }
+
+    .datos-contacto {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+
+@media(max-width:768px) {
+
+    .hero {
+        padding: 110px 18px 70px;
+    }
+
+    .hero-box {
+        padding: 36px 28px;
+        border-radius: 28px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 8vw, 58px);
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .acciones-contacto {
+        flex-direction: column;
+    }
+
+}
+
+
+
+@media(max-width:480px) {
+
+    .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 2.6rem;
+    }
+
+    .section {
+        padding: 85px 0;
+    }
+
+    .about-card {
+        padding: 28px;
+    }
+
+    .contact-card-pro {
+        padding: 25px;
+    }
+
+}

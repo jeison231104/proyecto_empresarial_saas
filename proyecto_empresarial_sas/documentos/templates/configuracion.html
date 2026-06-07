@@ -1,0 +1,237 @@
+{% extends "base.html" %}
+
+{% block title %}
+Configuración
+{% endblock %}
+
+{% block content %}
+
+<div class="config-page">
+
+    <!-- ===================================== -->
+    <!-- HEADER -->
+    <!-- ===================================== -->
+
+    <div class="config-header">
+
+        <h1>
+            ⚙️ Configuración
+        </h1>
+
+        <p>
+            Administra y actualiza tu información personal
+        </p>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- CARD -->
+    <!-- ===================================== -->
+
+    <div class="config-card">
+
+        <form method="POST" enctype="multipart/form-data" action="{% url 'documentos:actualizar_perfil' %}">
+
+            {% csrf_token %}
+
+            <!-- ===================================== -->
+            <!-- DATOS PERSONALES -->
+            <!-- ===================================== -->
+
+            <div class="config-section">
+
+                <h2>
+                    👤 Datos personales
+                </h2>
+
+                <div class="form-group">
+
+                    <label>
+                        Nombre
+                    </label>
+
+                    <input type="text" name="first_name" value="{{ request.user.first_name }}" placeholder="Tu nombre">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Apellido
+                    </label>
+
+                    <input type="text" name="last_name" value="{{ request.user.last_name }}" placeholder="Tu apellido">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Correo electrónico
+                    </label>
+
+                    <input type="email" name="email" value="{{ request.user.email }}" placeholder="correo@email.com">
+
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- PERFIL -->
+            <!-- ===================================== -->
+
+            <div class="config-section">
+
+                <h2>
+                    🧑 Perfil profesional
+                </h2>
+
+                <div class="form-group">
+
+                    <label>
+                        Cargo
+                    </label>
+
+                    <input type="text" name="cargo" value="{{ perfil.cargo }}" placeholder="Cargo">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Teléfono
+                    </label>
+
+                    <input type="text" name="telefono" value="{{ perfil.telefono }}" placeholder="Número telefónico">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Fecha de ingreso
+                    </label>
+
+                    <input type="date" name="fecha_ingreso" value="{{ perfil.fecha_ingreso|date:'Y-m-d' }}">
+
+                </div>
+
+                <div class="form-group">
+
+                    <label>
+                        Biografía
+                    </label>
+
+                    <textarea name="bio" rows="5" placeholder="Escribe algo sobre ti...">{{ perfil.bio }}</textarea>
+
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- FOTO -->
+            <!-- ===================================== -->
+
+            <div class="config-section">
+
+                <h2>
+                    📷 Foto de perfil
+                </h2>
+
+                {% if perfil.foto %}
+
+                <div class="preview-foto">
+
+                    <img src="{{ perfil.foto.url }}" alt="Foto perfil" class="config-foto">
+
+                </div>
+
+                {% endif %}
+
+                <div class="form-group">
+
+                    <label>
+                        Seleccionar foto
+                    </label>
+
+                    <input type="file" name="foto">
+
+                </div>
+
+            </div>
+
+            <!-- ===================================== -->
+            <!-- BOTON -->
+            <!-- ===================================== -->
+
+            <div class="config-actions">
+
+                <button type="submit" class="btn-save">
+
+                    💾 Guardar cambios
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- ===================================== -->
+    <!-- PASSWORD -->
+    <!-- ===================================== -->
+
+    <div class="password-card">
+
+        <h2>
+            🔒 Cambiar contraseña
+        </h2>
+
+        <form method="POST" action="{% url 'documentos:cambiar_password' %}">
+
+            {% csrf_token %}
+
+            <div class="form-group">
+
+                <label>
+                    Contraseña actual
+                </label>
+
+                <input type="password" name="password_actual" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Nueva contraseña
+                </label>
+
+                <input type="password" name="password_nueva" required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>
+                    Confirmar contraseña
+                </label>
+
+                <input type="password" name="password_confirmar" required>
+
+            </div>
+
+            <button type="submit" class="btn-save">
+
+                🔐 Actualizar contraseña
+
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Editar Proyecto</title>
+
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #f4f6f9;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                min-height: 100vh;
+            }
+
+            .card {
+                width: 100%;
+                max-width: 700px;
+                background: white;
+                padding: 35px;
+                border-radius: 18px;
+                box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+            }
+
+            h1 {
+                margin-top: 0;
+                margin-bottom: 25px;
+                color: #111827;
+            }
+
+            input,
+            textarea {
+                width: 100%;
+                padding: 14px;
+                border: 1px solid #ddd;
+                border-radius: 10px;
+                margin-bottom: 15px;
+                box-sizing: border-box;
+                font-size: 15px;
+            }
+
+            .img-preview {
+                width: 100%;
+                max-height: 260px;
+                object-fit: cover;
+                border-radius: 12px;
+                margin-bottom: 15px;
+            }
+
+            button,
+            a {
+                display: inline-block;
+                padding: 12px 18px;
+                border-radius: 10px;
+                text-decoration: none;
+                font-weight: bold;
+                border: none;
+                cursor: pointer;
+                font-size: 14px;
+            }
+
+            button {
+                background: #2563eb;
+                color: white;
+            }
+
+            button:hover {
+                background: #1d4ed8;
+            }
+
+            .btn-back {
+                background: #e5e7eb;
+                color: #111827;
+                margin-left: 10px;
+            }
+
+            .btn-back:hover {
+                background: #d1d5db;
+            }
+
+            .label {
+                font-size: 14px;
+                font-weight: bold;
+                margin-bottom: 8px;
+                display: block;
+                color: #374151;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="card">
+            <h1>📸 Editar Proyecto</h1>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <label class="label">Título</label>
+                <input type="text" name="titulo" value="{{ proyecto.titulo }}" required>
+
+                <label class="label">Descripción</label>
+                <textarea name="descripcion" rows="6">{{ proyecto.descripcion }}</textarea>
+
+                {% if proyecto.imagen %}
+                <label class="label">Imagen actual</label>
+                <img src="{{ proyecto.imagen.url }}" class="img-preview">
+                {% endif %}
+
+                <label class="label">Cambiar imagen (opcional)</label>
+                <input type="file" name="imagen">
+
+                <button type="submit">💾 Guardar cambios</button>
+
+                <a href="{% url 'panel_publicidad' %}" class="btn-back">
+                    ⬅ Volver
+                </a>
+            </form>
+        </div>
+
+    </body>
+
+</html>

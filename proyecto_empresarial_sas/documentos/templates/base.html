@@ -1,0 +1,439 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="es">
+
+    <head>
+
+        <meta charset="UTF-8">
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+        <title>
+
+            {% block title %}
+            Drive PRO
+            {% endblock %}
+
+        </title>
+
+        <!-- SEO -->
+        <meta name="description" content="Sistema empresarial Drive PRO">
+
+        <!-- FAVICON -->
+        <link rel="icon" href="{% static 'img/favicon.ico' %}">
+
+        <!-- FONT AWESOME -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+        <!-- CSS -->
+        <link rel="stylesheet" href="{% static 'css/base.css' %}">
+
+        <link rel="stylesheet" href="{% static 'css/responsive.css' %}">
+
+        {% block extra_css %}
+        {% endblock %}
+
+    </head>
+
+    <body class="{% block body_class %}{% endblock %}">
+
+        {% if user.is_authenticated %}
+
+        <!-- =========================================================
+    TOPBAR
+    ========================================================= -->
+
+        <header class="topbar">
+
+            <!-- LEFT -->
+            <div class="topbar-left">
+
+                <button id="menu-btn" class="menu-btn" type="button">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <a href="{% url 'documentos:dashboard' %}" class="brand">
+
+                    <div class="brand-icon">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                    </div>
+
+                    <span>
+                        Drive PRO
+                    </span>
+
+                </a>
+
+            </div>
+
+            <!-- RIGHT -->
+            <div class="topbar-right">
+
+                <!-- SEARCH -->
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+
+                    <input type="text" placeholder="Buscar documentos, carpetas...">
+
+                </div>
+
+                <!-- MOBILE SEARCH -->
+                <button class="top-icon-btn">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                </button>
+
+                <!-- NOTIFICATIONS -->
+                <div class="notification-wrapper">
+
+                    <button class="top-icon-btn" onclick="toggleNotifications(event)">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span class="notification-badge">
+                            3
+                        </span>
+
+                    </button>
+
+                    <!-- DROPDOWN -->
+                    <div class="notification-dropdown" id="notificationDropdown">
+
+                        <h4>
+                            Notificaciones
+                        </h4>
+
+                        <div class="notification-item">
+                            📁 Nuevo documento agregado
+                        </div>
+
+                        <div class="notification-item">
+                            👤 Nuevo usuario registrado
+                        </div>
+
+                        <div class="notification-item">
+                            🔒 Seguridad actualizada
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PROFILE -->
+                <div class="profile-wrapper">
+
+                    <div class="profile-mini" onclick="toggleProfileMenu(event)">
+
+                        <div class="profile-avatar">
+
+                            {{ request.user.username|first|upper }}
+
+                        </div>
+
+                        <div class="profile-info">
+
+                            <span class="profile-name">
+
+                                {{ request.user.username }}
+
+                            </span>
+
+                            <span class="profile-role">
+
+                                {{ request.user.perfil.get_rol_display }}
+
+                            </span>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+                    </div>
+
+                    <!-- PROFILE DROPDOWN -->
+                    <div class="profile-dropdown" id="profileDropdown">
+
+                        <a href="{% url 'documentos:mi_perfil' %}">
+
+                            <i class="fa-regular fa-user"></i>
+
+                            Mi perfil
+
+                        </a>
+
+                        <a href="{% url 'documentos:configuracion' %}">
+
+                            <i class="fa-solid fa-gear"></i>
+
+                            Configuración
+
+                        </a>
+
+                        {% if request.user.perfil.empresa %}
+
+                        <a href="{% url 'documentos:perfil_publico_empresa' request.user.perfil.empresa.slug %}"
+                            target="_blank">
+
+                            <i class="fa-solid fa-globe"></i>
+
+                            Perfil público
+
+                        </a>
+
+                        {% endif %}
+
+                        <a href="{% url 'documentos:logout' %}">
+
+                            <i class="fa-solid fa-right-from-bracket"></i>
+
+                            Cerrar sesión
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+        <!-- OVERLAY -->
+        <div id="overlay" class="overlay"></div>
+
+        {% endif %}
+
+        <!-- =========================================================
+    APP
+    ========================================================= -->
+
+        <div class="app">
+
+            {% if user.is_authenticated %}
+
+            <!-- =========================================================
+        SIDEBAR
+        ========================================================= -->
+
+            <aside id="sidebar" class="sidebar active">
+
+                <div class="sidebar-header">
+
+                    <h2>
+                        📁 Drive PRO
+                    </h2>
+
+                </div>
+
+                <!-- PERFIL -->
+                <div class="perfil-box">
+
+                    <p>
+                        👤 {{ request.user.username }}
+                    </p>
+
+                    {% if request.user.perfil.empresa %}
+
+                    <p>
+                        🏢 {{ request.user.perfil.empresa.nombre }}
+                    </p>
+
+                    {% endif %}
+
+                    <p>
+                        🔐 {{ request.user.perfil.get_rol_display }}
+                    </p>
+
+                </div>
+
+                <!-- MENU -->
+                <nav class="sidebar-menu">
+
+                    <a href="{% url 'documentos:dashboard' %}">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Dashboard
+
+                    </a>
+
+                    {% if request.user.perfil.rol == "gerente" %}
+
+                    <a href="{% url 'documentos:lista_usuarios' %}">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        Usuarios
+
+                    </a>
+
+                    {% endif %}
+
+                    {% if request.user.perfil.rol == "gerente" or request.user.perfil.rol == "marketing" %}
+
+                    <a href="{% url 'documentos:panel_publicidad' %}">
+
+                        <i class="fa-solid fa-bullhorn"></i>
+
+                        Publicidad PRO
+
+                    </a>
+
+                    {% endif %}
+
+                    {% if request.user.perfil.empresa %}
+
+                    <a href="{% url 'documentos:perfil_publico_empresa' request.user.perfil.empresa.slug %}"
+                        target="_blank">
+
+                        <i class="fa-solid fa-globe"></i>
+
+                        Perfil Público
+
+                    </a>
+
+                    {% endif %}
+
+                </nav>
+
+            </aside>
+
+            {% endif %}
+
+            <!-- =========================================================
+        MAIN
+        ========================================================= -->
+
+            <main id="main" class="main">
+
+                <div class="container">
+
+                    <!-- MENSAJES -->
+                    {% if messages %}
+
+                    {% for message in messages %}
+
+                    <div class="message {{ message.tags }}">
+
+                        {{ message }}
+
+                    </div>
+
+                    {% endfor %}
+
+                    {% endif %}
+
+                    <!-- CONTENT -->
+                    {% block content %}
+                    {% endblock %}
+
+                </div>
+
+            </main>
+
+        </div>
+
+        {% if user.is_authenticated %}
+
+        <!-- JS -->
+        <script src="{% static 'js/menu.js' %}"></script>
+
+        <script>
+
+            // =====================================================
+            // PROFILE DROPDOWN
+            // =====================================================
+
+            function toggleProfileMenu(event) {
+
+                event.stopPropagation();
+
+                const dropdown =
+                    document.getElementById("profileDropdown");
+
+                dropdown.classList.toggle("show-dropdown");
+
+                const notification =
+                    document.getElementById("notificationDropdown");
+
+                if (notification) {
+
+                    notification.classList.remove("show-dropdown");
+
+                }
+
+            }
+
+            // =====================================================
+            // NOTIFICATIONS
+            // =====================================================
+
+            function toggleNotifications(event) {
+
+                event.stopPropagation();
+
+                const dropdown =
+                    document.getElementById("notificationDropdown");
+
+                dropdown.classList.toggle("show-dropdown");
+
+                const profile =
+                    document.getElementById("profileDropdown");
+
+                if (profile) {
+
+                    profile.classList.remove("show-dropdown");
+
+                }
+
+            }
+
+            // =====================================================
+            // CLOSE DROPDOWNS
+            // =====================================================
+
+            document.addEventListener(
+                "click",
+                function () {
+
+                    const profileDropdown =
+                        document.getElementById("profileDropdown");
+
+                    const notificationDropdown =
+                        document.getElementById("notificationDropdown");
+
+                    if (profileDropdown) {
+
+                        profileDropdown.classList.remove("show-dropdown");
+
+                    }
+
+                    if (notificationDropdown) {
+
+                        notificationDropdown.classList.remove("show-dropdown");
+
+                    }
+
+                }
+            );
+
+        </script>
+
+        {% endif %}
+
+        {% block extra_js %}
+        {% endblock %}
+
+    </body>
+
+</html>

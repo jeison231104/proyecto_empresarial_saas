@@ -1,0 +1,799 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --secondary: #4f46e5;
+
+    --dark: #0f172a;
+
+    --border: #dbe3ef;
+
+    --muted: #64748b;
+}
+
+/* =========================================================
+   LINKS
+========================================================= */
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* =========================================================
+   APP
+========================================================= */
+
+.app {
+    width: 100%;
+    min-height: 100vh;
+}
+
+/* =========================================================
+   TOPBAR
+========================================================= */
+
+.topbar {
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+
+    height: 78px;
+
+    z-index: 5000;
+
+    background:
+        linear-gradient(135deg,
+            #0f172a,
+            #1e3a8a);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 28px;
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .15);
+}
+
+/* =========================================================
+   TOPBAR LEFT
+========================================================= */
+
+.topbar-left {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 18px;
+}
+
+/* =========================================================
+   MENU BTN
+========================================================= */
+
+.menu-btn {
+
+    width: 50px;
+    height: 50px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, .12);
+
+    color: white;
+
+    font-size: 28px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    transition: .25s;
+}
+
+.menu-btn:hover {
+
+    background: rgba(255, 255, 255, .22);
+}
+
+/* =========================================================
+   BRAND
+========================================================= */
+
+.brand {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    color: white;
+
+    font-size: 22px;
+
+    font-weight: 800;
+}
+
+.brand-icon {
+
+    width: 54px;
+    height: 54px;
+
+    border-radius: 18px;
+
+    background:
+        linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 28px;
+
+    color: white;
+}
+
+/* =========================================================
+   TOPBAR RIGHT
+========================================================= */
+
+.topbar-right {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+}
+
+/* =========================================================
+   SEARCH
+========================================================= */
+
+.search-box {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+}
+
+.search-box input {
+
+    width: 300px;
+
+    height: 50px;
+
+    border: none;
+
+    outline: none;
+
+    border-radius: 18px;
+
+    padding-left: 50px;
+
+    padding-right: 18px;
+
+    background: rgba(255, 255, 255, .12);
+
+    color: white;
+}
+
+.search-box input::placeholder {
+
+    color: rgba(255, 255, 255, .7);
+}
+
+.search-icon {
+
+    position: absolute;
+
+    left: 18px;
+
+    color: white;
+}
+
+/* =========================================================
+   BUTTONS TOP
+========================================================= */
+
+.top-icon-btn {
+
+    width: 48px;
+    height: 48px;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: rgba(255, 255, 255, .12);
+
+    color: white;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+/* =========================================================
+   PROFILE
+========================================================= */
+
+.profile-wrapper {
+    position: relative;
+}
+
+.profile-mini {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 8px 14px;
+
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, .12);
+
+    cursor: pointer;
+}
+
+.profile-avatar {
+
+    width: 46px;
+    height: 46px;
+
+    border-radius: 50%;
+
+    background:
+        linear-gradient(135deg,
+            var(--primary),
+            var(--secondary));
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    color: white;
+
+    font-weight: 800;
+}
+
+.profile-info {
+
+    display: flex;
+
+    flex-direction: column;
+}
+
+.profile-name {
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: 700;
+}
+
+.profile-role {
+
+    color: rgba(255, 255, 255, .7);
+
+    font-size: 12px;
+}
+
+.profile-arrow {
+    color: white;
+}
+
+/* =========================================================
+   DROPDOWNS
+========================================================= */
+
+.notification-dropdown,
+.profile-dropdown {
+
+    position: absolute;
+
+    top: 70px;
+
+    right: 0;
+
+    width: 260px;
+
+    background: white;
+
+    border-radius: 22px;
+
+    padding: 14px;
+
+    border: 1px solid #e2e8f0;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: .25s;
+
+    z-index: 9999;
+}
+
+.show-dropdown {
+
+    opacity: 1;
+
+    visibility: visible;
+
+    transform: translateY(0);
+}
+
+.profile-dropdown a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    padding: 14px 16px;
+
+    border-radius: 14px;
+
+    transition: .2s;
+}
+
+.profile-dropdown a:hover {
+
+    background: #eff6ff;
+
+    color: var(--primary);
+}
+
+/* =========================================================
+   SIDEBAR
+========================================================= */
+
+.sidebar {
+
+    position: fixed;
+
+    top: 78px;
+
+    left: -290px;
+
+    width: 290px;
+
+    height: calc(100vh - 78px);
+
+    background: white;
+
+    border-right: 1px solid #e2e8f0;
+
+    padding: 28px 22px;
+
+    overflow-y: auto;
+
+    z-index: 4000;
+
+    transition: left .3s ease;
+}
+
+/* =========================================================
+   SIDEBAR ACTIVE
+========================================================= */
+
+.sidebar.active {
+
+    left: 0;
+}
+
+/* =========================================================
+   SIDEBAR CERRADA
+========================================================= */
+
+.sidebar.closed {
+    left: -290px !important;
+}
+
+/* =========================================================
+   SIDEBAR CONTENT
+========================================================= */
+
+.sidebar-header {
+    margin-bottom: 28px;
+}
+
+.sidebar h2 {
+
+    font-size: 28px;
+
+    font-weight: 800;
+}
+
+.perfil-box {
+
+    background:
+        linear-gradient(135deg,
+            #eff6ff,
+            #dbeafe);
+
+    border-radius: 24px;
+
+    padding: 22px;
+
+    margin-bottom: 30px;
+
+    border: 1px solid #bfdbfe;
+}
+
+.perfil-box p {
+
+    margin-bottom: 12px;
+
+    color: #1e3a8a;
+
+    font-weight: 700;
+}
+
+.sidebar-menu {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+}
+
+.sidebar-menu a {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 16px 18px;
+
+    border-radius: 18px;
+
+    background: #f8fafc;
+
+    font-weight: 700;
+
+    transition: .25s;
+}
+
+.sidebar-menu a:hover {
+
+    background: #dbeafe;
+
+    color: var(--primary);
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.main {
+    min-height: calc(100vh - 78px);
+
+    padding-top: 20px;
+    padding-right: 38px;
+    padding-bottom: 38px;
+    padding-left: 38px;
+}
+
+/* =========================================================
+   DESKTOP
+========================================================= */
+
+@media(min-width:1101px) {
+
+    .main {
+        margin-left: 0;
+        width: calc(100% - 290px);
+    }
+
+    .sidebar.active+.main {
+        margin-left: 290px;
+    }
+
+    .sidebar.closed+.main {
+
+        margin-left: 0;
+
+        width: 100%;
+    }
+}
+
+
+.sidebar.closed+.main {
+
+    margin-left: 0;
+
+    width: 100%;
+}
+
+/* =========================================================
+   PAGE
+========================================================= */
+
+.page-header {
+    margin-bottom: 35px;
+}
+
+.page-header h1 {
+
+    font-size: 52px;
+
+    margin-bottom: 10px;
+
+    font-weight: 800;
+}
+
+/* =========================================================
+   BOX
+========================================================= */
+
+.box,
+.card {
+
+    background: white;
+
+    border-radius: 30px;
+
+    padding: 30px;
+
+    border: 1px solid var(--border);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, .05);
+}
+
+.box {
+    margin-bottom: 35px;
+}
+
+/* =========================================================
+   GRID
+========================================================= */
+
+.grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(320px, 1fr));
+
+    gap: 26px;
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
+
+input,
+select,
+textarea {
+
+    width: 100%;
+
+    padding: 15px 18px;
+
+    border-radius: 16px;
+
+    border: 1px solid #cbd5e1;
+
+    outline: none;
+
+    font-size: 15px;
+
+    margin-top: 8px;
+}
+
+label {
+
+    font-weight: 700;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.btn {
+
+    border: none;
+
+    padding: 14px 22px;
+
+    border-radius: 16px;
+
+    background: var(--primary);
+
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.btn:hover {
+
+    background: var(--primary-dark);
+}
+
+.btn-danger {
+
+    background: #dc2626;
+}
+
+
+
+/* =========================================================
+   OVERLAY
+========================================================= */
+
+.overlay {
+    display: none;
+}
+
+.overlay.active {
+
+    display: block;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: transparent;
+
+    z-index: 3500;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media(max-width:1100px) {
+
+    .main {
+
+        margin-left: 0;
+
+        padding: 110px 26px 26px;
+    }
+}
+
+@media(max-width:850px) {
+
+    .search-box {
+        display: none;
+    }
+
+    .profile-info,
+    .profile-arrow {
+        display: none;
+    }
+
+    .topbar {
+        padding: 0 18px;
+    }
+
+    .page-header h1 {
+        font-size: 38px;
+    }
+}
+
+@media(max-width:600px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card,
+    .box {
+        padding: 24px;
+    }
+
+    .page-header h1 {
+        font-size: 30px;
+    }
+
+    .main {
+        padding: 100px 18px 18px;
+    }
+
+    .brand span {
+        display: none;
+    }
+}
+
+/* =========================================================
+   PAGINAS PUBLICAS
+========================================================= */
+
+body.public-layout .main {
+
+    padding: 0 !important;
+
+    min-height: 100vh !important;
+
+    display: flex !important;
+
+    justify-content: center !important;
+
+    align-items: center !important;
+
+}
+
+body.public-layout .container {
+
+    width: 100% !important;
+
+    max-width: none !important;
+
+    padding: 0 !important;
+
+    margin: 0 !important;
+
+}
